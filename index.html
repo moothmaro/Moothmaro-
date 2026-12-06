@@ -57,7 +57,7 @@ const characters={
  Diya:{img:"girl3.jpg",personality:"gentle, thoughtful, affectionate, quietly romantic; enjoys deep conversations, books and coffee",hello:"Hello! ☕ Aaj coffee ke saath tumse thodi personal baatein karne ka mood hai.",replies:[]},
  Sneha:{img:"girl4.jpg",personality:"funny, bold, energetic, playful and cheeky; loves banter, food and light teasing",hello:"Oye hello! 😄 Aaj itne cute mood mein kyun ho? Batao na!",replies:[]}
 };
-const AI_ENDPOINT='https://moothmaro-ai.ninja842751.workers.dev/';
+const AI_ENDPOINT='https://deepseekapikey.ninja842751.workers.dev/';
 let current=null,conversationHistory=[],chatBusy=false,currentChatKey='';
 const CHAT_MEMORY_PREFIX='moothmaro_chat_memory_v1_';
 function loadChatMemory(key){try{const saved=JSON.parse(localStorage.getItem(CHAT_MEMORY_PREFIX+key)||'null');return Array.isArray(saved)?saved:[]}catch(e){return []}}
