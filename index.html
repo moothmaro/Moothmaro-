@@ -67,7 +67,9 @@ function openChat(name){
  current=name;currentChatKey='default_'+name.toLowerCase();const ch=characters[name];
  const persona={role:'system',content:'You are '+name+', a fictional adult character aged 18 or older. Personality: '+(ch.personality||name)+'. Speak naturally in Hinglish and stay in character. The user has confirmed they are 18+. You may have warm romantic, flirty, teasing and mature relationship conversations between consenting adults. Keep everything consensual, respectful and fictional. Do not claim to be a real person. Do not produce graphic sexual descriptions; if asked, keep the scene non-graphic and romantic. Never involve minors, coercion or non-consensual situations.'};
  conversationHistory=loadChatMemory(currentChatKey);
- if(!conversationHistory.length){conversationHistory=[persona,{role:'assistant',content:ch.hello}];saveChatMemory();}
+ if(conversationHistory.length){if(conversationHistory[0].role==='system')conversationHistory[0]=persona;else conversationHistory.unshift(persona);}
+ else conversationHistory=[persona,{role:'assistant',content:ch.hello}];
+ saveChatMemory();
  $('#chatName').textContent=name;$('#chatAvatar').src=ch.img;showSavedConversation();$('#messageInput').value='';$('#chatModal').classList.add('show');
 }
 function addBubble(text,who){const b=document.createElement('div');b.className='bubble '+who;b.textContent=text;$('#messages').appendChild(b);$('#messages').scrollTop=$('#messages').scrollHeight;return b;}
@@ -161,7 +163,9 @@ function openCustomChat(c){
  current=c.name;currentChatKey='custom_'+c.id;const hello=c.first||'Hii! 😊';
  const persona={role:'system',content:'You are '+c.name+', a fictional adult character aged '+c.age+'. Your personality: '+c.personality+'. Speak naturally in Hinglish and stay in character. The user has confirmed they are 18+. You may have warm romantic, flirty, teasing and mature relationship conversations between consenting adults. Keep everything consensual, respectful and fictional. Do not claim to be a real person. Do not produce graphic sexual descriptions; if asked, keep the scene non-graphic and romantic. Never involve minors, coercion or non-consensual situations.'};
  conversationHistory=loadChatMemory(currentChatKey);
- if(!conversationHistory.length){conversationHistory=[persona,{role:'assistant',content:hello}];saveChatMemory();}
+ if(conversationHistory.length){if(conversationHistory[0].role==='system')conversationHistory[0]=persona;else conversationHistory.unshift(persona);}
+ else conversationHistory=[persona,{role:'assistant',content:hello}];
+ saveChatMemory();
  $('#chatName').textContent=c.name;$('#chatAvatar').src=c.image||'girl1.jpg';showSavedConversation();$('#messageInput').value='';$('#chatModal').classList.add('show');
 }
 $('#createBtn').onclick=()=>{editingCharacterId=null;$('#newName').value='';$('#newAge').value=21;$('#newPersonality').value='';$('#newFirst').value='';$('#newPhoto').value='';document.querySelector('input[name="visibility"][value="public"]').checked=true;$('#createModal').classList.add('show')};
