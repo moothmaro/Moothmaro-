@@ -9,10 +9,15 @@
 :root{--bg:#0c0a11;--panel:#17131f;--panel2:#211a2c;--line:#30283b;--text:#f7f2fb;--muted:#a99db4;--pink:#ed4c9b;--purple:#9b6cff;--green:#4fd1a1}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#352044 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:5;background:#100d17ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:2px;font-size:21px;background:linear-gradient(90deg,#ff78b8,#a98aff);color:transparent;background-clip:text}.tag{color:var(--muted);font-size:11px;letter-spacing:1.5px}.pill{border:1px solid var(--line);background:var(--panel2);color:#f6eefa;padding:8px 12px;border-radius:999px;font-size:12px}.wrap{max-width:1050px;margin:auto;padding:20px 15px 80px}.hero{padding:22px 4px 18px}.eyebrow{color:#f17bb6;font-weight:700;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(29px,7vw,48px);line-height:1.08;margin:9px 0}.hero p{color:var(--muted);max-width:620px;margin:10px 0 0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.search{flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 13px;outline:none}.search:focus{border-color:var(--pink)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.sectionhead h2{font-size:19px;margin:0}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.character{overflow:hidden;background:linear-gradient(160deg,#211a2d,#14111b);border:1px solid var(--line);border-radius:17px;position:relative}.photo{height:205px;background:#282033;position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo .fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;color:#d8c5e5;background:linear-gradient(135deg,#4a3154,#1b1724);font-size:13px;padding:15px}.photo img.bad + .fallback{display:flex}.online{position:absolute;top:10px;left:10px;background:#111c;color:#b6ffe1;border:1px solid #4fd1a155;border-radius:20px;padding:4px 8px;font-size:10px}.age{position:absolute;right:10px;top:10px;background:#111c;border:1px solid #ffffff30;border-radius:20px;padding:4px 8px;font-size:10px}.details{padding:12px}.details h3{margin:0;font-size:17px}.details p{margin:5px 0 10px;color:var(--muted);font-size:12px;min-height:34px}.meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}.chip{font-size:10px;color:#d9c9e5;background:#30263b;padding:4px 7px;border-radius:20px}.primary{border:0;background:linear-gradient(100deg,var(--pink),#9767ff);color:white;font-weight:750;padding:10px 14px;border-radius:11px;width:100%}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:10px}.notice{border:1px solid #5a3a62;background:#24192c;border-radius:13px;padding:12px;color:#d8cce1;font-size:12px;margin-top:20px}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#100d17f2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:28px;padding:10px}.bottom button{border:0;background:none;color:var(--muted);font-size:12px}.bottom button.active{color:#ff83bd}.modal{display:none;position:fixed;inset:0;background:#050309d9;z-index:20;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{width:min(100%,480px);max-height:90vh;overflow:auto;background:#17131f;border:1px solid #45364f;border-radius:18px;padding:20px;box-shadow:0 20px 80px #0009}.dialog h2{margin:0 0 8px}.dialog p{color:var(--muted);font-size:13px}.actions{display:flex;gap:9px;margin-top:17px}.actions button{flex:1}.chatbox{height:min(62vh,520px);display:flex;flex-direction:column}.chathead{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}.avatar{width:43px;height:43px;border-radius:50%;object-fit:cover;background:#35263e}.chatmessages{flex:1;overflow:auto;padding:14px 2px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:84%;padding:10px 12px;border-radius:14px;font-size:13px;white-space:pre-wrap}.bot{align-self:flex-start;background:#2a2234;border:1px solid #40334d}.me{align-self:flex-end;background:linear-gradient(110deg,#963f82,#6947a9)}.chatinput{display:flex;gap:8px}.chatinput input{min-width:0;flex:1;background:#0e0b14;border:1px solid var(--line);border-radius:11px;color:white;padding:11px}.chatinput button{width:auto}.chatnote{font-size:10px;color:var(--muted);margin-top:9px}.footer{text-align:center;color:#807587;font-size:11px;padding:25px 5px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.photo{height:260px}.wrap{padding-top:28px}}
+
+.creatorBtn{border:0;background:linear-gradient(100deg,var(--pink),#9767ff);color:white;padding:9px 12px;border-radius:999px;font-weight:750;font-size:12px}
+.formrow{margin:12px 0}.formrow label{display:block;font-size:12px;color:#d9cce2;margin-bottom:6px}
+.formrow input,.formrow textarea{width:100%;background:#0e0b14;border:1px solid var(--line);border-radius:10px;color:white;padding:11px;font:inherit}
+.formrow textarea{min-height:85px;resize:vertical}.choice{display:flex;gap:15px;align-items:center;color:var(--muted);font-size:13px}.choice label{display:flex;gap:6px;align-items:center}
 </style>
 </head>
 <body>
-<header class="top"><div><div class="brand">MOOTHMARO</div><div class="tag">YOUR AI COMPANION SPACE</div></div><button class="pill" id="premiumBtn">✦ Premium</button></header>
+<header class="top"><div><div class="brand">MOOTHMARO</div><div class="tag">YOUR AI COMPANION SPACE</div></div><div style="display:flex;gap:7px;align-items:center"><button class="creatorBtn" id="createBtn">＋ Create</button><button class="pill" id="premiumBtn">✦ Premium</button></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">MEET • CHAT • CREATE STORIES</div><h1>Someone new to<br>talk to awaits.</h1><p>Choose a character, start a fictional conversation, and shape the story your way. Chats are in Hinglish.</p></section>
 <div class="toolbar"><input class="search" id="search" placeholder="Search characters..." aria-label="Search characters"><button class="pill" id="allBtn">All characters</button><button class="pill" id="storyBtn">Stories</button></div>
@@ -27,6 +32,19 @@
 <div class="footer">MOOTHMARO © 2026 · Fictional AI character experience<br>Demo version — AI replies and premium payments are not connected yet.</div>
 </main>
 <nav class="bottom"><button class="active" id="homeNav">⌂<br>Home</button><button id="storiesNav">▤<br>Stories</button><button id="profileNav">◉<br>Profile</button></nav>
+
+<div class="modal" id="createModal"><div class="dialog">
+<h2>Create your character ✨</h2>
+<p>Apna fictional adult character banao. Image aur details isi browser mein save hongi.</p>
+<div class="formrow"><label for="newName">Character name</label><input id="newName" maxlength="30" placeholder="e.g. Meera"></div>
+<div class="formrow"><label for="newAge">Age (18+)</label><input id="newAge" type="number" min="18" max="99" value="21"></div>
+<div class="formrow"><label for="newPersonality">Personality</label><textarea id="newPersonality" maxlength="400" placeholder="Friendly, funny, caring..."></textarea></div>
+<div class="formrow"><label for="newFirst">First message</label><textarea id="newFirst" maxlength="300" placeholder="Hey! Kaisa hai tumhara din?"></textarea></div>
+<div class="formrow"><label for="newPhoto">Character picture</label><input id="newPhoto" type="file" accept="image/*"><div class="muted" style="margin-top:5px">Image max 1 MB</div></div>
+<div class="formrow"><label>Visibility</label><div class="choice"><label><input type="radio" name="visibility" value="public" checked> Public</label><label><input type="radio" name="visibility" value="private"> Private</label></div></div>
+<div class="notice">Public characters abhi sirf isi browser/device ke Discover section mein dikhte hain. Sab users ke liye public gallery ke liye database/backend chahiye.</div>
+<div class="actions"><button class="secondary" id="cancelCreate">Cancel</button><button class="primary" id="saveCharacter">Save character</button></div>
+</div></div>
 <div class="modal" id="ageModal"><div class="dialog"><h2>Welcome to MOOTHMARO</h2><p>This experience is intended only for adults aged 18 or older. By continuing, you confirm that you are at least 18.</p><div class="actions"><button class="secondary" id="leaveBtn">Leave</button><button class="primary" id="confirmAge">I am 18+ · Continue</button></div></div></div>
 <div class="modal" id="chatModal"><div class="dialog"><div class="chatbox"><div class="chathead"><img class="avatar" id="chatAvatar" src="girl1.jpg" alt=""><div style="flex:1"><b id="chatName">Riya</b><div class="muted">Fictional character · Hinglish</div></div><button class="secondary" id="closeChat">✕</button></div><div class="chatmessages" id="messages"></div><div class="chatinput"><input id="messageInput" placeholder="Hinglish mein message likho..." maxlength="500"><button class="primary" id="sendBtn">Send</button></div></div><div class="chatnote">Demo chat: replies are sample messages, not live AI. Be respectful.</div></div></div>
 <div class="modal" id="infoModal"><div class="dialog"><h2 id="infoTitle">Stories</h2><p id="infoText">Coming soon.</p><button class="primary" id="closeInfo">Okay</button></div></div>
@@ -57,6 +75,47 @@ $('#homeNav').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 if(!sessionStorage.getItem('moothmaro18'))$('#ageModal').classList.add('show');
 $('#confirmAge').onclick=()=>{sessionStorage.setItem('moothmaro18','yes');$('#ageModal').classList.remove('show')};
 $('#leaveBtn').onclick=()=>{document.body.innerHTML='<main style="padding:40px;text-align:center"><h2>Access restricted</h2><p>MOOTHMARO is only for adults aged 18 or older.</p></main>'};
+
+const CUSTOM_KEY='moothmaro_custom_characters_v1';
+function loadCustom(){try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]')}catch(e){return []}}
+function saveCustom(list){localStorage.setItem(CUSTOM_KEY,JSON.stringify(list))}
+function renderCustom(){
+ const grid=$('#grid');grid.querySelectorAll('[data-custom="yes"]').forEach(n=>n.remove());
+ loadCustom().filter(c=>c.visibility==='public').forEach(c=>{
+  const card=document.createElement('article');card.className='character';card.dataset.custom='yes';card.dataset.name=c.name.toLowerCase();card.dataset.tags=c.personality.toLowerCase();
+  const photo=document.createElement('div');photo.className='photo';
+  const img=document.createElement('img');img.alt=c.name+' character portrait';img.src=c.image||'';photo.appendChild(img);
+  const age=document.createElement('span');age.className='age';age.textContent=c.age+'+';photo.appendChild(age);
+  const details=document.createElement('div');details.className='details';
+  const title=document.createElement('h3');title.textContent=c.name+', '+c.age;details.appendChild(title);
+  const desc=document.createElement('p');desc.textContent=c.personality;details.appendChild(desc);
+  const chip=document.createElement('div');chip.className='meta';const tag=document.createElement('span');tag.className='chip';tag.textContent='Community';chip.appendChild(tag);details.appendChild(chip);
+  const btn=document.createElement('button');btn.className='primary';btn.textContent='Chat now';btn.addEventListener('click',()=>openCustomChat(c));details.appendChild(btn);
+  card.append(photo,details);grid.appendChild(card);
+ });
+}
+function openCustomChat(c){
+ current=c.name;replyCount=0;$('#chatName').textContent=c.name;$('#chatAvatar').src=c.image||'girl1.jpg';$('#messages').innerHTML='';addBubble(c.first||'Hii! 😊', 'bot');$('#chatModal').classList.add('show');
+}
+$('#createBtn').onclick=()=>$('#createModal').classList.add('show');
+$('#cancelCreate').onclick=()=>$('#createModal').classList.remove('show');
+$('#saveCharacter').onclick=async()=>{
+ const name=$('#newName').value.trim(),age=Number($('#newAge').value),personality=$('#newPersonality').value.trim(),first=$('#newFirst').value.trim(),file=$('#newPhoto').files[0],visibility=document.querySelector('input[name="visibility"]:checked').value;
+ if(!name||!personality||!first){alert('Name, personality aur first message fill karo.');return}
+ if(!Number.isInteger(age)||age<18||age>99){alert('Character ki age 18 se 99 ke beech honi chahiye.');return}
+ if(file&&file.size>1024*1024){alert('Image 1 MB se chhoti honi chahiye.');return}
+ let image='';
+ if(file){image=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+ const list=loadCustom();list.push({id:Date.now(),name,age,personality,first,image,visibility});
+ try{saveCustom(list)}catch(e){alert('Browser storage full hai. Chhoti image try karo.');return}
+ $('#createModal').classList.remove('show');
+ ['newName','newPersonality','newFirst','newPhoto'].forEach(id=>$('#'+id).value='');
+ renderCustom();
+ if(visibility==='public')alert('Character save ho gaya! Discover section mein dikh raha hai.');
+ else alert('Private character save ho gaya. Ye sirf isi browser mein saved hai.');
+};
+renderCustom();
+
 </script>
 </body>
 </html>
