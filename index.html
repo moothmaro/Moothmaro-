@@ -13,14 +13,14 @@
 .creatorBtn{border:0;background:linear-gradient(100deg,var(--pink),#9767ff);color:white;padding:9px 12px;border-radius:999px;font-weight:750;font-size:12px}
 .formrow{margin:12px 0}.formrow label{display:block;font-size:12px;color:#d9cce2;margin-bottom:6px}
 .formrow input,.formrow textarea{width:100%;background:#0e0b14;border:1px solid var(--line);border-radius:10px;color:white;padding:11px;font:inherit}
-.formrow textarea{min-height:85px;resize:vertical}.choice{display:flex;gap:15px;align-items:center;color:var(--muted);font-size:13px}.choice label{display:flex;gap:6px;align-items:center}
+.formrow textarea{min-height:85px;resize:vertical}.choice{display:flex;gap:15px;align-items:center;color:var(--muted);font-size:13px}.miniActions{display:flex;gap:7px;margin-top:8px}.miniActions button{flex:1;font-size:11px;padding:8px}.danger{border:1px solid #754052;background:#351d2a;color:#ffc4d8;border-radius:9px}.choice label{display:flex;gap:6px;align-items:center}
 </style>
 </head>
 <body>
 <header class="top"><div><div class="brand">MOOTHMARO</div><div class="tag">YOUR AI COMPANION SPACE</div></div><div style="display:flex;gap:7px;align-items:center"><button class="creatorBtn" id="createBtn">＋ Create</button><button class="pill" id="premiumBtn">✦ Premium</button></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">MEET • CHAT • CREATE STORIES</div><h1>Someone new to<br>talk to awaits.</h1><p>Choose a character, start a fictional conversation, and shape the story your way. Chats are in Hinglish.</p></section>
-<div class="toolbar"><input class="search" id="search" placeholder="Search characters..." aria-label="Search characters"><button class="pill" id="allBtn">All characters</button><button class="pill" id="storyBtn">Stories</button></div>
+<div class="toolbar"><input class="search" id="search" placeholder="Search characters..." aria-label="Search characters"><button class="pill" id="allBtn">All characters</button><button class="pill" id="myCharsBtn">My Characters</button><button class="pill" id="storyBtn">Stories</button></div>
 <div class="sectionhead"><h2>Discover characters</h2><span class="muted">All characters are fictional adults</span></div>
 <section class="grid" id="grid">
 <article class="character" data-name="riya" data-tags="sweet friendly college"><div class="photo"><img src="girl1.jpg" alt="Riya character portrait" onerror="this.classList.add('bad')"><div class="fallback">Riya<br>Photo not found<br><small>Check girl1.jpg is in the same folder as index.html</small></div><span class="online">● ONLINE</span><span class="age">21+</span></div><div class="details"><h3>Riya, 22</h3><p>Cheerful, friendly aur thodi si teasing. Nayi dosti ke liye ready.</p><div class="meta"><span class="chip">Sweet</span><span class="chip">College life</span></div><button class="primary chatStart" data-id="Riya">Chat now</button></div></article>
@@ -28,6 +28,7 @@
 <article class="character" data-name="diya" data-tags="artist calm books"><div class="photo"><img src="girl3.jpg" alt="Diya character portrait" onerror="this.classList.add('bad')"><div class="fallback">Diya<br>Photo not found<br><small>Check girl3.jpg is in the same folder as index.html</small></div><span class="online">● ONLINE</span><span class="age">25+</span></div><div class="details"><h3>Diya, 25</h3><p>Creative artist, calm nature aur books aur coffee ki fan.</p><div class="meta"><span class="chip">Artist</span><span class="chip">Calm</span></div><button class="primary chatStart" data-id="Diya">Chat now</button></div></article>
 <article class="character" data-name="sneha" data-tags="funny fitness foodie"><div class="photo"><img src="girl4.jpg" alt="Sneha character portrait" onerror="this.classList.add('bad')"><div class="fallback">Sneha<br>Photo not found<br><small>Check girl4.jpg is in the same folder as index.html</small></div><span class="online">● ONLINE</span><span class="age">23+</span></div><div class="details"><h3>Sneha, 23</h3><p>Funny, energetic aur foodie. Har baat mein masti dhoondhti hai.</p><div class="meta"><span class="chip">Funny</span><span class="chip">Foodie</span></div><button class="primary chatStart" data-id="Sneha">Chat now</button></div></article>
 </section>
+<section id="myCharactersSection" style="display:none"><div class="sectionhead"><h2>My Characters</h2><span class="muted">Your saved creations</span></div><div class="grid" id="myCharactersGrid"></div><p class="muted" id="emptyMyCharacters">Abhi tumne koi character create nahi kiya.</p></section>
 <div class="notice">🔞 18+ only. MOOTHMARO is a fictional character-chat demo. Characters are fictional adults. Keep conversations consensual and respectful.</div>
 <div class="footer">MOOTHMARO © 2026 · Fictional AI character experience<br>Demo version — AI replies and premium payments are not connected yet.</div>
 </main>
@@ -76,7 +77,7 @@ if(!sessionStorage.getItem('moothmaro18'))$('#ageModal').classList.add('show');
 $('#confirmAge').onclick=()=>{sessionStorage.setItem('moothmaro18','yes');$('#ageModal').classList.remove('show')};
 $('#leaveBtn').onclick=()=>{document.body.innerHTML='<main style="padding:40px;text-align:center"><h2>Access restricted</h2><p>MOOTHMARO is only for adults aged 18 or older.</p></main>'};
 
-const CUSTOM_KEY='moothmaro_custom_characters_v1';
+const CUSTOM_KEY='moothmaro_custom_characters_v1';let editingCharacterId=null;
 function loadCustom(){try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]')}catch(e){return []}}
 function saveCustom(list){localStorage.setItem(CUSTOM_KEY,JSON.stringify(list))}
 function renderCustom(){
@@ -94,10 +95,51 @@ function renderCustom(){
   card.append(photo,details);grid.appendChild(card);
  });
 }
+
+function renderMyCharacters(){
+ const grid=$('#myCharactersGrid');grid.innerHTML='';
+ const list=loadCustom();$('#emptyMyCharacters').style.display=list.length?'none':'block';
+ list.forEach(c=>{
+  const card=document.createElement('article');card.className='character';
+  const photo=document.createElement('div');photo.className='photo';
+  const img=document.createElement('img');img.alt=c.name+' character portrait';img.src=c.image||'';photo.appendChild(img);
+  const age=document.createElement('span');age.className='age';age.textContent=c.age+'+';photo.appendChild(age);
+  const details=document.createElement('div');details.className='details';
+  const title=document.createElement('h3');title.textContent=c.name+', '+c.age;details.appendChild(title);
+  const desc=document.createElement('p');desc.textContent=c.personality;details.appendChild(desc);
+  const chip=document.createElement('div');chip.className='meta';const tag=document.createElement('span');tag.className='chip';tag.textContent=c.visibility==='private'?'Private':'Public on this device';chip.appendChild(tag);details.appendChild(chip);
+  const chat=document.createElement('button');chat.className='primary';chat.textContent='Chat now';chat.onclick=()=>openCustomChat(c);details.appendChild(chat);
+  const actions=document.createElement('div');actions.className='miniActions';
+  const edit=document.createElement('button');edit.className='secondary';edit.textContent='Edit';edit.onclick=()=>editCustomCharacter(c.id);
+  const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>deleteCustomCharacter(c.id);
+  actions.append(edit,del);details.appendChild(actions);card.append(photo,details);grid.appendChild(card);
+ });
+}
+function editCustomCharacter(id){
+ const c=loadCustom().find(x=>x.id===id);if(!c)return;editingCharacterId=id;
+ $('#newName').value=c.name;$('#newAge').value=c.age;$('#newPersonality').value=c.personality;$('#newFirst').value=c.first;
+ document.querySelector('input[name="visibility"][value="'+c.visibility+'"]').checked=true;
+ $('#createModal').classList.add('show');
+}
+function deleteCustomCharacter(id){
+ if(!confirm('Is character ko delete karna hai?'))return;
+ saveCustom(loadCustom().filter(c=>c.id!==id));renderCustom();renderMyCharacters();
+}
+function showMyCharacters(){
+ $('#myCharactersSection').style.display='block';$('#grid').style.display='none';
+ document.querySelector('.sectionhead').style.display='none';$('#myCharsBtn').textContent='Discover';
+ renderMyCharacters();window.scrollTo({top:0,behavior:'smooth'});
+}
+function showDiscover(){
+ $('#myCharactersSection').style.display='none';$('#grid').style.display='grid';
+ document.querySelector('.sectionhead').style.display='flex';$('#myCharsBtn').textContent='My Characters';
+}
+
 function openCustomChat(c){
  current=c.name;replyCount=0;$('#chatName').textContent=c.name;$('#chatAvatar').src=c.image||'girl1.jpg';$('#messages').innerHTML='';addBubble(c.first||'Hii! 😊', 'bot');$('#chatModal').classList.add('show');
 }
-$('#createBtn').onclick=()=>$('#createModal').classList.add('show');
+$('#createBtn').onclick=()=>{editingCharacterId=null;$('#newName').value='';$('#newAge').value=21;$('#newPersonality').value='';$('#newFirst').value='';$('#newPhoto').value='';document.querySelector('input[name="visibility"][value="public"]').checked=true;$('#createModal').classList.add('show')};
+$('#myCharsBtn').onclick=()=>$('#myCharactersSection').style.display==='none'?showMyCharacters():showDiscover();
 $('#cancelCreate').onclick=()=>$('#createModal').classList.remove('show');
 $('#saveCharacter').onclick=async()=>{
  const name=$('#newName').value.trim(),age=Number($('#newAge').value),personality=$('#newPersonality').value.trim(),first=$('#newFirst').value.trim(),file=$('#newPhoto').files[0],visibility=document.querySelector('input[name="visibility"]:checked').value;
@@ -106,11 +148,11 @@ $('#saveCharacter').onclick=async()=>{
  if(file&&file.size>1024*1024){alert('Image 1 MB se chhoti honi chahiye.');return}
  let image='';
  if(file){image=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
- const list=loadCustom();list.push({id:Date.now(),name,age,personality,first,image,visibility});
+ const list=loadCustom();const old=editingCharacterId===null?null:list.find(c=>c.id===editingCharacterId);const record={id:editingCharacterId===null?Date.now():editingCharacterId,name,age,personality,first,image:image||(old?old.image:''),visibility};if(editingCharacterId===null)list.push(record);else{const ix=list.findIndex(c=>c.id===editingCharacterId);if(ix>=0)list[ix]=record;}editingCharacterId=null;
  try{saveCustom(list)}catch(e){alert('Browser storage full hai. Chhoti image try karo.');return}
  $('#createModal').classList.remove('show');
  ['newName','newPersonality','newFirst','newPhoto'].forEach(id=>$('#'+id).value='');
- renderCustom();
+ renderCustom();renderMyCharacters();
  if(visibility==='public')alert('Character save ho gaya! Discover section mein dikh raha hai.');
  else alert('Private character save ho gaya. Ye sirf isi browser mein saved hai.');
 };
