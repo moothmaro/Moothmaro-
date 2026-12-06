@@ -57,10 +57,25 @@ const characters={
  Diya:{img:"girl3.jpg",hello:"Hello! ☕ Main coffee aur sketching ke mood mein hoon. Tumhara din kaisa hai?",replies:["That's actually a lovely thought. ✨","Kabhi kabhi simple moments hi best hote hain.","Agar tum ek painting banaate, toh uska title kya hota?","Tell me more, main sun rahi hoon. 😊"]},
  Sneha:{img:"girl4.jpg",hello:"Oye hello! 😄 Batao, aaj kuch tasty khaya ya phir boring khana?",replies:["Hahaha! Tum toh bade funny ho 😂","Food date ka plan bura nahi hai!","Mujhe toh dessert ke liye hamesha jagah mil jaati hai 🍰","Chalo ek challenge: apni favourite dish guess karwao!"]}
 };
-let current=null,replyCount=0;
-function openChat(name){current=name;replyCount=0;$('#chatName').textContent=name;$('#chatAvatar').src=characters[name].img;$('#messages').innerHTML='';addBubble(characters[name].hello,'bot');$('#chatModal').classList.add('show');}
-function addBubble(text,who){const b=document.createElement('div');b.className='bubble '+who;b.textContent=text;$('#messages').appendChild(b);$('#messages').scrollTop=$('#messages').scrollHeight;}
-function send(){const input=$('#messageInput'),value=input.value.trim();if(!value||!current)return;addBubble(value,'me');input.value='';const replies=characters[current].replies;const reply=replies[replyCount++%replies.length];setTimeout(()=>addBubble(reply,'bot'),450);}
+const AI_ENDPOINT='https://moothmaro-ai.ninja842751.workers.dev/';
+let current=null,conversationHistory=[],chatBusy=false;
+function openChat(name){
+ current=name;const ch=characters[name];conversationHistory=[{role:'assistant',content:'You are '+name+', a fictional adult character. Personality: '+(ch.personality||name)+'. Stay in character and reply naturally in Hinglish.'}];
+ $('#chatName').textContent=name;$('#chatAvatar').src=ch.img;$('#messages').innerHTML='';addBubble(ch.hello,'bot');conversationHistory.push({role:'assistant',content:ch.hello});$('#messageInput').value='';$('#chatModal').classList.add('show');
+}
+function addBubble(text,who){const b=document.createElement('div');b.className='bubble '+who;b.textContent=text;$('#messages').appendChild(b);$('#messages').scrollTop=$('#messages').scrollHeight;return b;}
+async function send(){
+ const input=$('#messageInput'),value=input.value.trim();if(!value||!current||chatBusy)return;
+ addBubble(value,'me');input.value='';conversationHistory.push({role:'user',content:value});chatBusy=true;$('#sendBtn').textContent='...';$('#sendBtn').disabled=true;
+ const waiting=addBubble('Typing...','bot');
+ try{
+  const response=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:conversationHistory.slice(-20)})});
+  const data=await response.json();waiting.remove();
+  if(!response.ok||!data.reply)throw new Error(data.error||'AI response nahi mila.');
+  conversationHistory.push({role:'assistant',content:data.reply});addBubble(data.reply,'bot');
+ }catch(error){waiting.remove();addBubble('Sorry, abhi AI connect nahi ho paaya. '+(error.message||'Please try again.'),'bot');}
+ finally{chatBusy=false;$('#sendBtn').textContent='Send';$('#sendBtn').disabled=false;input.focus();}
+}
 document.querySelectorAll('.chatStart').forEach(b=>b.addEventListener('click',()=>openChat(b.dataset.id)));
 $('#sendBtn').onclick=send;$('#messageInput').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 $('#closeChat').onclick=()=>$('#chatModal').classList.remove('show');
@@ -136,7 +151,9 @@ function showDiscover(){
 }
 
 function openCustomChat(c){
- current=c.name;replyCount=0;$('#chatName').textContent=c.name;$('#chatAvatar').src=c.image||'girl1.jpg';$('#messages').innerHTML='';addBubble(c.first||'Hii! 😊', 'bot');$('#chatModal').classList.add('show');
+ current=c.name;const hello=c.first||'Hii! 😊';
+ conversationHistory=[{role:'assistant',content:'You are '+c.name+', a fictional adult character aged '+c.age+'. Your personality: '+c.personality+'. Stay in character and reply naturally in Hinglish. Keep the conversation respectful and consensual.'},{role:'assistant',content:hello}];
+ $('#chatName').textContent=c.name;$('#chatAvatar').src=c.image||'girl1.jpg';$('#messages').innerHTML='';addBubble(hello,'bot');$('#messageInput').value='';$('#chatModal').classList.add('show');
 }
 $('#createBtn').onclick=()=>{editingCharacterId=null;$('#newName').value='';$('#newAge').value=21;$('#newPersonality').value='';$('#newFirst').value='';$('#newPhoto').value='';document.querySelector('input[name="visibility"][value="public"]').checked=true;$('#createModal').classList.add('show')};
 $('#myCharsBtn').onclick=()=>$('#myCharactersSection').style.display==='none'?showMyCharacters():showDiscover();
