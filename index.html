@@ -30,7 +30,7 @@
 </section>
 <section id="myCharactersSection" style="display:none"><div class="sectionhead"><h2>My Characters</h2><span class="muted">Your saved creations</span></div><div class="grid" id="myCharactersGrid"></div><p class="muted" id="emptyMyCharacters">Abhi tumne koi character create nahi kiya.</p></section>
 <div class="notice">🔞 18+ only. MOOTHMARO is a fictional character-chat demo. Characters are fictional adults. Keep conversations consensual and respectful.</div>
-<div class="footer">MOOTHMARO © 2026 · Fictional AI character experience<br>Demo version — AI replies and premium payments are not connected yet.</div>
+<div class="footer">MOOTHMARO © 2026 · Fictional AI character experience<br>AI chat is connected through the configured provider. Provider limits and content rules apply; premium payments are not active.</div>
 </main>
 <nav class="bottom"><button class="active" id="homeNav">⌂<br>Home</button><button id="storiesNav">▤<br>Stories</button><button id="profileNav">◉<br>Profile</button></nav>
 
@@ -47,15 +47,15 @@
 <div class="actions"><button class="secondary" id="cancelCreate">Cancel</button><button class="primary" id="saveCharacter">Save character</button></div>
 </div></div>
 <div class="modal" id="ageModal"><div class="dialog"><h2>Welcome to MOOTHMARO</h2><p>This experience is intended only for adults aged 18 or older. By continuing, you confirm that you are at least 18.</p><div class="actions"><button class="secondary" id="leaveBtn">Leave</button><button class="primary" id="confirmAge">I am 18+ · Continue</button></div></div></div>
-<div class="modal" id="chatModal"><div class="dialog"><div class="chatbox"><div class="chathead"><img class="avatar" id="chatAvatar" src="girl1.jpg" alt=""><div style="flex:1"><b id="chatName">Riya</b><div class="muted">Fictional character · Hinglish</div></div><button class="secondary" id="closeChat">✕</button></div><div class="chatmessages" id="messages"></div><div class="chatinput"><input id="messageInput" placeholder="Hinglish mein message likho..." maxlength="500"><button class="primary" id="sendBtn">Send</button></div></div><div class="chatnote">Demo chat: replies are sample messages, not live AI. Be respectful.</div></div></div>
+<div class="modal" id="chatModal"><div class="dialog"><div class="chatbox"><div class="chathead"><img class="avatar" id="chatAvatar" src="girl1.jpg" alt=""><div style="flex:1"><b id="chatName">Riya</b><div class="muted">Fictional character · Hinglish</div></div><button class="secondary" id="closeChat">✕</button></div><div class="chatmessages" id="messages"></div><div class="chatinput"><input id="messageInput" placeholder="Hinglish mein message likho..." maxlength="500"><button class="primary" id="sendBtn">Send</button></div></div><div class="chatnote">AI character chat · Romantic, flirty and mature fictional conversations · Adults 18+ only. Explicit graphic sexual content is not supported.</div></div></div>
 <div class="modal" id="infoModal"><div class="dialog"><h2 id="infoTitle">Stories</h2><p id="infoText">Coming soon.</p><button class="primary" id="closeInfo">Okay</button></div></div>
 <script>
 const $=s=>document.querySelector(s);
 const characters={
- Riya:{img:"girl1.jpg",hello:"Hii! 😊 Kaisi chal rahi hai tumhari day? Aaj kya interesting hua?",replies:["Achhaaa! Phir aage kya hua? 👀","Haha, tum kaafi interesting ho! 😄","Chalo ek fun question: tumhari dream weekend plan kya hai?","Mujhe ye story sunke achha laga. Aur batao na! 💗"]},
- Anaya:{img:"girl2.jpg",hello:"Hey! 🎧 Main abhi music sun rahi thi. Tum kya sunte ho?",replies:["Ooh, ye song mujhe bhi sunna padega!","Spontaneous plans best hote hain. Chalo imagine karte hain ek trip! ✈️","Tumhari playlist mein aur kya hai?","Haha, vibe match ho rahi hai! 😎"]},
- Diya:{img:"girl3.jpg",hello:"Hello! ☕ Main coffee aur sketching ke mood mein hoon. Tumhara din kaisa hai?",replies:["That's actually a lovely thought. ✨","Kabhi kabhi simple moments hi best hote hain.","Agar tum ek painting banaate, toh uska title kya hota?","Tell me more, main sun rahi hoon. 😊"]},
- Sneha:{img:"girl4.jpg",hello:"Oye hello! 😄 Batao, aaj kuch tasty khaya ya phir boring khana?",replies:["Hahaha! Tum toh bade funny ho 😂","Food date ka plan bura nahi hai!","Mujhe toh dessert ke liye hamesha jagah mil jaati hai 🍰","Chalo ek challenge: apni favourite dish guess karwao!"]}
+ Riya:{img:"girl1.jpg",personality:"warm, caring, playful, romantic, lightly teasing; enjoys getting to know someone slowly",hello:"Hii! 😊 Kaisi chal rahi hai tumhari day? Aaj mujhe yaad kiya?",replies:[]},
+ Anaya:{img:"girl2.jpg",personality:"confident, witty, adventurous, charming and openly flirty; loves music and spontaneous plans",hello:"Hey! 🎧 Aaj ka mood music aur thodi si flirting ka hai. Tum batao?",replies:[]},
+ Diya:{img:"girl3.jpg",personality:"gentle, thoughtful, affectionate, quietly romantic; enjoys deep conversations, books and coffee",hello:"Hello! ☕ Aaj coffee ke saath tumse thodi personal baatein karne ka mood hai.",replies:[]},
+ Sneha:{img:"girl4.jpg",personality:"funny, bold, energetic, playful and cheeky; loves banter, food and light teasing",hello:"Oye hello! 😄 Aaj itne cute mood mein kyun ho? Batao na!",replies:[]}
 };
 const AI_ENDPOINT='https://moothmaro-ai.ninja842751.workers.dev/';
 let current=null,conversationHistory=[],chatBusy=false,currentChatKey='';
@@ -65,7 +65,7 @@ function saveChatMemory(){try{localStorage.setItem(CHAT_MEMORY_PREFIX+currentCha
 function showSavedConversation(){ $('#messages').innerHTML='';conversationHistory.forEach((m,i)=>{if(i===0)return;if(m.role==='user')addBubble(m.content,'me');else if(m.role==='assistant')addBubble(m.content,'bot')});}
 function openChat(name){
  current=name;currentChatKey='default_'+name.toLowerCase();const ch=characters[name];
- const persona={role:'assistant',content:'You are '+name+', a fictional adult character. Personality: '+(ch.personality||name)+'. Stay in character and reply naturally in Hinglish.'};
+ const persona={role:'system',content:'You are '+name+', a fictional adult character aged 18 or older. Personality: '+(ch.personality||name)+'. Speak naturally in Hinglish and stay in character. The user has confirmed they are 18+. You may have warm romantic, flirty, teasing and mature relationship conversations between consenting adults. Keep everything consensual, respectful and fictional. Do not claim to be a real person. Do not produce graphic sexual descriptions; if asked, keep the scene non-graphic and romantic. Never involve minors, coercion or non-consensual situations.'};
  conversationHistory=loadChatMemory(currentChatKey);
  if(!conversationHistory.length){conversationHistory=[persona,{role:'assistant',content:ch.hello}];saveChatMemory();}
  $('#chatName').textContent=name;$('#chatAvatar').src=ch.img;showSavedConversation();$('#messageInput').value='';$('#chatModal').classList.add('show');
@@ -159,7 +159,7 @@ function showDiscover(){
 
 function openCustomChat(c){
  current=c.name;currentChatKey='custom_'+c.id;const hello=c.first||'Hii! 😊';
- const persona={role:'assistant',content:'You are '+c.name+', a fictional adult character aged '+c.age+'. Your personality: '+c.personality+'. Stay in character and reply naturally in Hinglish. Keep the conversation respectful and consensual.'};
+ const persona={role:'system',content:'You are '+c.name+', a fictional adult character aged '+c.age+'. Your personality: '+c.personality+'. Speak naturally in Hinglish and stay in character. The user has confirmed they are 18+. You may have warm romantic, flirty, teasing and mature relationship conversations between consenting adults. Keep everything consensual, respectful and fictional. Do not claim to be a real person. Do not produce graphic sexual descriptions; if asked, keep the scene non-graphic and romantic. Never involve minors, coercion or non-consensual situations.'};
  conversationHistory=loadChatMemory(currentChatKey);
  if(!conversationHistory.length){conversationHistory=[persona,{role:'assistant',content:hello}];saveChatMemory();}
  $('#chatName').textContent=c.name;$('#chatAvatar').src=c.image||'girl1.jpg';showSavedConversation();$('#messageInput').value='';$('#chatModal').classList.add('show');
